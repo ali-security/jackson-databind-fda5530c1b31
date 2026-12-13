@@ -396,6 +396,16 @@ public class POJOPropertyBuilder
         return (_ctorParameters != null) || (_setters != null) || (_fields != null);
     }
 
+    /**
+     * Method similar to {@link #couldDeserialize()}, except that only visible
+     * fields are considered: non-visible fields are only retained so that they
+     * may be "pulled in" as inferred mutators (see
+     * {@link com.fasterxml.jackson.databind.MapperFeature#INFER_PROPERTY_MUTATORS}).
+     */
+    protected boolean couldDeserializeWithoutInferredFields() {
+        return (_ctorParameters != null) || (_setters != null) || _anyVisible(_fields);
+    }
+
     @Override
     public boolean couldSerialize() {
         return (_getters != null) || (_fields != null);
@@ -871,7 +881,14 @@ public class POJOPropertyBuilder
     public void removeConstructors() {
         _ctorParameters = null;
     }
-    
+
+    /**
+     * Mutator that will simply drop any fields property may have.
+     */
+    public void removeFields() {
+        _fields = null;
+    }
+
     /**
      * Method called to trim unnecessary entries, such as implicit
      * getter if there is an explict one available. This is important
