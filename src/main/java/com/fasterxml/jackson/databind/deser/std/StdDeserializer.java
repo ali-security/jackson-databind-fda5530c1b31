@@ -40,6 +40,9 @@ public abstract class StdDeserializer<T>
         ValueInstantiator.Gettable // since 2.12
 {
     private static final long serialVersionUID = 1L;
+    // Legitimate or accidental use of more than one nesting level is
+    // plausible, but we have to put the line somewhere.
+    protected static final int maxRecursionDepth = 10;
 
     /**
      * Bitmask that covers {@link DeserializationFeature#USE_BIG_INTEGER_FOR_INTS}
